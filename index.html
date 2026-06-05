@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Adventure: Narrative Text Fable</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Friendly Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for Audio Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .font-bubble {
+            font-family: 'Fredoka One', sans-serif;
+        }
+        .bg-forest {
+            background: linear-gradient(135deg, #115e59 0%, #14532d 100%);
+        }
+        .card-wood {
+            background: #fffbef;
+            border: 4px solid #854d0e;
+            box-shadow: 0 8px 0px #713f12;
+        }
+        .btn-wood {
+            background: #ca8a04;
+            border: 3px solid #713f12;
+            box-shadow: 0 4px 0px #713f12;
+            transition: all 0.1s ease;
+        }
+        .btn-wood:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0px #713f12;
+        }
+        .btn-forest {
+            background: #16a34a;
+            border: 3px solid #14532d;
+            box-shadow: 0 4px 0px #14532d;
+            transition: all 0.1s ease;
+        }
+        .btn-forest:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0px #14532d;
+        }
+        /* Custom scrollbar for friendly look */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #16a34a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col justify-between">
+
+
+    <!-- Top Navigation / Progress Header -->
+    <header class="bg-emerald-800 text-white py-3 px-4 md:px-8 shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 p-2 rounded-full text-emerald-900 border-2 border-white animate-bounce">
+                    <i class="fa-solid fa-tree text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bubble text-xl md:text-2xl tracking-wide text-amber-300">Forest Adventure</h1>
+                    <p class="text-xs text-emerald-100">Narrative Fable Class 7 SMP</p>
+                </div>
+            </div>
+            
+            <!-- Student Tracker -->
+            <div id="student-badge" class="hidden flex items-center gap-4 bg-emerald-900/60 px-4 py-1.5 rounded-full border border-emerald-700">
+                <span class="text-sm font-semibold text-amber-300"><i class="fa-solid fa-user mr-1"></i> <span id="display-student-name">Adventurer</span></span>
+                <div class="h-4 w-[1px] bg-emerald-700"></div>
+                <span class="text-sm font-bold text-emerald-300"><i class="fa-solid fa-star mr-1 text-amber-400 animate-pulse"></i> Score: <span id="display-score">0</span></span>
+                <div class="h-4 w-[1px] bg-emerald-700"></div>
+                <!-- Progress Tracker -->
+                <span class="text-xs bg-amber-500 text-amber-950 font-bold px-2 py-0.5 rounded-md" id="progress-indicator">Stage: Welcome</span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+        <!-- SCREEN 1: Welcome & Character Selector -->
+        <section id="screen-welcome" class="space-y-6 max-w-xl mx-auto w-full text-center">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="relative inline-block">
+                    <img src="https://placehold.co/400x250/14532d/fef08a?text=The+Forest+Friends" alt="Forest Friends Logo" class="mx-auto rounded-xl border-4 border-amber-800 shadow-md" onerror="this.onerror=null; this.src='https://placehold.co/400x250/14532d/fef08a?text=The+Forest+Friends'">
+                    <span class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-amber-500 text-amber-950 text-xs px-3 py-1 rounded-full font-bold border-2 border-amber-900">LEARNING MEDIA</span>
+                </div>
+                
+                <h2 class="font-bubble text-3xl md:text-4xl text-emerald-900 mt-4 leading-tight">Hi, Young Explorer!</h2>
+                <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                    Selamat datang di hutan petualangan interaktif! Di sini kita akan belajar memahami <strong>Narrative Text (Fable)</strong> yang menceritakan petualangan persahabatan hewan yang hebat dalam Bahasa Inggris.
+                </p>
+
+                <!-- Name Input & Character Selection -->
+                <div class="space-y-4 pt-2">
+                    <div class="text-left">
+                        <label for="student-name" class="block text-sm font-bold text-amber-900 mb-1"><i class="fa-solid fa-feather mr-1"></i> Masukkan Namamu:</label>
+                        <input type="text" id="student-name" placeholder="Ketik namamu di sini..." class="w-full px-4 py-3 rounded-xl border-3 border-amber-800 focus:outline-none focus:ring-4 focus:ring-emerald-300 bg-white font-semibold text-lg" required>
+                    </div>
+
+                    <div class="text-left">
+                        <span class="block text-sm font-bold text-amber-900 mb-2"><i class="fa-solid fa-paw mr-1"></i> Pilih Karakter Pendampingmu:</span>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="selectCompanion('Barni the Bear')" class="companion-btn border-4 border-transparent p-3 rounded-xl bg-amber-100 hover:bg-amber-200 transition text-center flex flex-col items-center gap-1" id="btn-comp-bear">
+                                <span class="text-3xl">🐻</span>
+                                <span class="text-xs font-bold text-amber-900">Barni (Bear)</span>
+                            </button>
+                            <button type="button" onclick="selectCompanion('Pip the Squirrel')" class="companion-btn border-4 border-transparent p-3 rounded-xl bg-amber-100 hover:bg-amber-200 transition text-center flex flex-col items-center gap-1" id="btn-comp-squirrel">
+                                <span class="text-3xl">🐿️</span>
+                                <span class="text-xs font-bold text-amber-900">Pip (Squirrel)</span>
+                            </button>
+                            <button type="button" onclick="selectCompanion('Kiki the Kingfisher')" class="companion-btn border-4 border-transparent p-3 rounded-xl bg-amber-100 hover:bg-amber-200 transition text-center flex flex-col items-center gap-1" id="btn-comp-bird">
+                                <span class="text-3xl">🐦</span>
+                                <span class="text-xs font-bold text-amber-900">Kiki (Bird)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startAdventure()" class="w-full py-4 text-white font-bubble text-xl rounded-xl btn-wood uppercase tracking-wider flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Mulai Petualangan!
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: Main Map Dashboard -->
+        <section id="screen-dashboard" class="hidden space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-bubble text-3xl text-emerald-900">Forest Adventure Map</h2>
+                <p class="text-slate-600 text-sm md:text-base">Selesaikan misi belajar satu per satu untuk menyelamatkan persahabatan hewan!</p>
+            </div>
+
+            <!-- Path/Map Interface Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1: Learn Theory -->
+                <div class="card-wood rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200" id="card-step-theory">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">MISSION 1</span>
+                            <span id="badge-step-theory" class="text-red-500 font-bold text-xs"><i class="fa-regular fa-circle"></i> Locked</span>
+                        </div>
+                        <div class="text-5xl my-2">📖</div>
+                        <h3 class="font-bubble text-lg text-emerald-950">Fable & Narrative Theory</h3>
+                        <p class="text-xs text-slate-600">Pelajari apa itu Narrative Text, strukturnya, dan ciri khas bahasanya.</p>
+                    </div>
+                    <button onclick="showScreen('screen-theory')" id="btn-play-theory" class="mt-4 w-full py-2 btn-wood text-white font-bold rounded-lg text-sm">
+                        Mulai Belajar <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: Read Story -->
+                <div class="card-wood rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200 opacity-60" id="card-step-story">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">MISSION 2</span>
+                            <span id="badge-step-story" class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>
+                        </div>
+                        <div class="text-5xl my-2">🌲</div>
+                        <h3 class="font-bubble text-lg text-emerald-950">The Interactive Story</h3>
+                        <p class="text-xs text-slate-600">Baca cerita interaktif tentang Barni, Pip, dan Kiki. Klik kosakata sulit untuk tahu artinya!</p>
+                    </div>
+                    <button onclick="showScreen('screen-story')" id="btn-play-story" disabled class="mt-4 w-full py-2 btn-wood opacity-50 cursor-not-allowed text-white font-bold rounded-lg text-sm">
+                        Mulai Membaca <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Step 3: Mini Games -->
+                <div class="card-wood rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200 opacity-60" id="card-step-games">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">MISSION 3</span>
+                            <span id="badge-step-games" class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>
+                        </div>
+                        <div class="text-5xl my-2">🎮</div>
+                        <h3 class="font-bubble text-lg text-emerald-950">Forest Games</h3>
+                        <p class="text-xs text-slate-600">Mainkan game Drag & Drop struktur teks, past tense, dan asah kemampuan bahasa Inggrismu!</p>
+                    </div>
+                    <button onclick="showScreen('screen-games')" id="btn-play-games" disabled class="mt-4 w-full py-2 btn-wood opacity-50 cursor-not-allowed text-white font-bold rounded-lg text-sm">
+                        Main Game <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Step 4: Final Quiz -->
+                <div class="card-wood rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200 opacity-60" id="card-step-quiz">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">MISSION 4</span>
+                            <span id="badge-step-quiz" class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>
+                        </div>
+                        <div class="text-5xl my-2">🏆</div>
+                        <h3 class="font-bubble text-lg text-emerald-950">Final Evaluation Quiz</h3>
+                        <p class="text-xs text-slate-600">Uji seluruh pemahamanmu dan raih sertifikat kelulusan petualanganmu!</p>
+                    </div>
+                    <button onclick="showScreen('screen-quiz')" id="btn-play-quiz" disabled class="mt-4 w-full py-2 btn-wood opacity-50 cursor-not-allowed text-white font-bold rounded-lg text-sm">
+                        Mulai Kuis <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-emerald-100 border-2 border-emerald-300 p-4 rounded-xl flex items-center gap-3">
+                <span class="text-3xl">💡</span>
+                <p class="text-xs md:text-sm text-emerald-800">
+                    <strong>Saran Karakter Pendampingmu:</strong> "Mari kita selesaikan misi satu per satu! Selesaikan misi membaca teori untuk membuka petualangan membaca cerita berikutnya."
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 3: Theory Hub (Narrative & Fable) -->
+        <section id="screen-theory" class="hidden space-y-6">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-amber-900 pb-4 gap-4">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300"><i class="fa-solid fa-book mr-1"></i> Theory Hub</span>
+                        <h2 class="font-bubble text-2xl md:text-3xl text-amber-900 mt-1">What is Narrative Text (Fable)?</h2>
+                    </div>
+                    <button onclick="showScreen('screen-dashboard')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Map
+                    </button>
+                </div>
+
+                <!-- Theory Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Column 1: Definition & Structure -->
+                    <div class="space-y-4">
+                        <div class="bg-amber-100/60 p-4 rounded-xl border border-amber-300">
+                            <h3 class="font-bold text-amber-950 text-base flex items-center gap-2 mb-2">
+                                <span class="bg-amber-300 text-amber-900 px-2.5 py-1 rounded-lg text-xs font-bubble">A</span>
+                                Pengertian Narrative Text (Fable)
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>Narrative Text</strong> adalah cerita fiksi atau karangan imajinatif untuk menghibur pembaca (*to entertain or amuse the reader*). 
+                                <br><br>
+                                <strong>Fable (Fabel)</strong> adalah jenis cerita naratif di mana karakternya adalah **binatang yang bertingkah laku seperti manusia** (bisa berbicara, bekerja sama, dll).
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                            <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2 mb-2">
+                                <span class="bg-emerald-300 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-bubble">B</span>
+                                Generic Structure (Struktur Teks)
+                            </h3>
+                            <div class="space-y-3 text-xs md:text-sm">
+                                <div class="p-2.5 bg-white rounded-lg border-l-4 border-amber-500">
+                                    <strong class="text-amber-800">1. Orientation (Pengenalan)</strong>
+                                    <p class="text-slate-600 mt-0.5">Memperkenalkan karakter, latar waktu, dan tempat cerita. (Who, When, Where)</p>
+                                </div>
+                                <div class="p-2.5 bg-white rounded-lg border-l-4 border-rose-500">
+                                    <strong class="text-rose-800">2. Complication (Masalah)</strong>
+                                    <p class="text-slate-600 mt-0.5">Munculnya masalah yang dihadapi oleh karakter utama cerita.</p>
+                                </div>
+                                <div class="p-2.5 bg-white rounded-lg border-l-4 border-green-500">
+                                    <strong class="text-green-800">3. Resolution (Pemecahan Masalah)</strong>
+                                    <p class="text-slate-600 mt-0.5">Bagaimana masalah tersebut diselesaikan dengan baik atau buruk.</p>
+                                </div>
+                                <div class="p-2.5 bg-white rounded-lg border-l-4 border-blue-500">
+                                    <strong class="text-blue-800">4. Coda/Re-orientation (Pesan Moral)</strong>
+                                    <p class="text-slate-600 mt-0.5">Nilai pelajaran moral yang dapat dipetik dari kisah tersebut.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Language Features -->
+                    <div class="space-y-4">
+                        <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+                            <h3 class="font-bold text-purple-950 text-base flex items-center gap-2 mb-2">
+                                <span class="bg-purple-300 text-purple-900 px-2.5 py-1 rounded-lg text-xs font-bubble">C</span>
+                                Language Features (Ciri Kebahasaan)
+                            </h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                                <li>
+                                    <strong>Simple Past Tense:</strong> Menggunakan kata kerja bentuk kedua (Verb 2) karena menceritakan kejadian masa lalu. 
+                                    <br><span class="text-xs text-purple-800 font-semibold bg-purple-100 px-1.5 py-0.5 rounded italic">Example: lived, helped, saved, saw, trapped.</span>
+                                </li>
+                                <li>
+                                    <strong>Adverbs of Time:</strong> Keterangan waktu lampau.
+                                    <br><span class="text-xs text-purple-800 font-semibold bg-purple-100 px-1.5 py-0.5 rounded italic">Example: Once upon a time, One day, Long ago.</span>
+                                </li>
+                                <li>
+                                    <strong>Time Conjunctions:</strong> Kata sambung urutan waktu.
+                                    <br><span class="text-xs text-purple-800 font-semibold bg-purple-100 px-1.5 py-0.5 rounded italic">Example: Then, Next, Suddenly, Finally.</span>
+                                </li>
+                                <li>
+                                    <strong>Direct Speech:</strong> Kalimat langsung berupa percakapan karakter.
+                                    <br><span class="text-xs text-purple-800 font-semibold bg-purple-100 px-1.5 py-0.5 rounded italic">Example: "Help me!" shouted Barni.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Mini Challenge -->
+                        <div class="bg-amber-100 border-2 border-dashed border-amber-400 p-4 rounded-xl text-center space-y-3">
+                            <h4 class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-gamepad mr-1"></i> Quick Quiz: Which one is Past Tense (Verb 2)?</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="checkQuickQuiz('run', false)" class="bg-white hover:bg-amber-50 py-2 border border-amber-300 rounded-lg text-sm font-semibold text-slate-700">Run</button>
+                                <button onclick="checkQuickQuiz('ran', true)" class="bg-white hover:bg-amber-50 py-2 border border-amber-300 rounded-lg text-sm font-semibold text-slate-700">Ran</button>
+                                <button onclick="checkQuickQuiz('help', false)" class="bg-white hover:bg-amber-50 py-2 border border-amber-300 rounded-lg text-sm font-semibold text-slate-700">Help</button>
+                                <button onclick="checkQuickQuiz('helped', true)" class="bg-white hover:bg-amber-50 py-2 border border-amber-300 rounded-lg text-sm font-semibold text-slate-700">Helped</button>
+                            </div>
+                            <div id="quick-quiz-feedback" class="text-xs font-bold text-emerald-800 hidden bg-white/70 py-1.5 rounded-md"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theory Completed Button -->
+                <div class="pt-4 flex justify-center">
+                    <button onclick="completeTheory()" class="btn-forest px-8 py-3 text-white font-bubble text-lg rounded-xl tracking-wide flex items-center gap-2">
+                        Saya Sudah Paham! Buka Misi 2 <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 4: Interactive Story Reader (Mission 2) -->
+        <section id="screen-story" class="hidden space-y-6">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-amber-900 pb-4 gap-4">
+                    <div>
+                        <span class="bg-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300"><i class="fa-solid fa-book-open mr-1"></i> Interactive Reader</span>
+                        <h2 class="font-bubble text-2xl md:text-3xl text-amber-900 mt-1" id="story-title">Mission 2: The Great Forest Rescue</h2>
+                    </div>
+                    <button onclick="showScreen('screen-dashboard')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Map
+                    </button>
+                </div>
+
+                <!-- Main Story Layout with Interactive Highlight Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Story Viewer (8 Cols) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <!-- Progress Indicator -->
+                        <div class="flex justify-between items-center text-xs text-slate-500 font-bold px-1">
+                            <span id="story-step-badge" class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded-md">Part 1: Orientation</span>
+                            <span>Halaman <span id="current-page-num">1</span> dari 4</span>
+                        </div>
+
+                        <!-- Illustrated Scene Holder -->
+                        <div class="relative bg-emerald-950 rounded-xl overflow-hidden shadow-inner h-52 md:h-64 flex items-center justify-center border-4 border-amber-900">
+                            <img id="scene-illustration" src="https://placehold.co/600x300/14532d/fef08a?text=Part+1" alt="Scene Illustration" class="w-full h-full object-cover opacity-80">
+                            <!-- Overlay Characters -->
+                            <div class="absolute bottom-4 left-4 bg-emerald-950/80 px-4 py-2 rounded-lg text-white border border-amber-700 max-w-[85%]">
+                                <p class="text-xs text-amber-300 font-bold" id="scene-caption-char">Barni, Pip, and Kiki</p>
+                                <p class="text-xs text-slate-200 font-medium italic mt-0.5" id="scene-caption-desc">"Once upon a time, they lived happily in the green forest."</p>
+                            </div>
+                        </div>
+
+                        <!-- Story Paragraph -->
+                        <div class="bg-white p-6 rounded-xl border-3 border-amber-800 space-y-4 min-h-[160px]">
+                            <!-- Story Content Area with Highlighted clickable words -->
+                            <div id="story-text-container" class="text-base md:text-lg leading-relaxed text-slate-800 font-medium">
+                                <!-- Dynamic JS text insertion here -->
+                            </div>
+                        </div>
+
+                        <!-- Story Controls -->
+                        <div class="flex justify-between items-center pt-2">
+                            <button id="btn-story-prev" onclick="changeStoryPage(-1)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+                            <button id="btn-story-next" onclick="changeStoryPage(1)" class="px-5 py-2.5 btn-wood text-white font-bold rounded-xl text-sm transition flex items-center gap-2">
+                                Halaman Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Helper & Dictionary Side Panel (4 Cols) -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="card-wood rounded-xl p-4 space-y-3 h-full flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bubble text-emerald-900 text-lg flex items-center gap-2 border-b-2 border-amber-900/15 pb-2">
+                                    <i class="fa-solid fa-language text-amber-600"></i> Vocabulary Hub
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-2">
+                                    Klik kata-kata yang di-<strong>highlight hijau</strong> pada cerita di kiri untuk melihat terjemahan dan pelafalannya di sini!
+                                </p>
+                                
+                                <!-- Selection Detail -->
+                                <div id="vocab-display" class="mt-4 bg-amber-100/50 p-4 rounded-xl border-2 border-amber-200 space-y-3">
+                                    <div class="text-center py-6 text-slate-400 font-medium text-xs space-y-2">
+                                        <p class="text-3xl">👈🔍</p>
+                                        <p>Klik kata bergaris bawah hijau pada cerita</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Grammar Connection Helper -->
+                            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl mt-3">
+                                <h4 class="text-xs font-bold text-emerald-900 uppercase tracking-wide"><i class="fa-solid fa-puzzle-piece mr-1 text-emerald-600"></i> Quick Grammar Tip</h4>
+                                <p class="text-xs text-emerald-800 mt-1 leading-relaxed">
+                                    Fabel ini diceritakan dengan kata kerja masa lampau (**Past Tense**). Contohnya, kata <code class="bg-white px-1 py-0.5 rounded border">wanted</code> diubah dari <code class="bg-white px-1 py-0.5 rounded border">want</code>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 5: Games Hub (Mission 3) -->
+        <section id="screen-games" class="hidden space-y-6">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-amber-900 pb-4 gap-4">
+                    <div>
+                        <span class="bg-purple-200 text-purple-900 text-xs font-bold px-3 py-1 rounded-full border border-purple-300"><i class="fa-solid fa-gamepad mr-1"></i> Interactive Game Arena</span>
+                        <h2 class="font-bubble text-2xl md:text-3xl text-amber-900 mt-1">Mission 3: Forest Challenge</h2>
+                    </div>
+                    <button onclick="showScreen('screen-dashboard')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Map
+                    </button>
+                </div>
+
+                <!-- Sub-Navigation for Games (Game 1 / Game 2) -->
+                <div class="flex gap-2 border-b border-slate-200 pb-2">
+                    <button id="tab-game-1" onclick="switchGameTab(1)" class="px-4 py-2 font-bold text-sm rounded-t-lg bg-amber-100 border-t-2 border-amber-700 text-amber-900">
+                        Game 1: Structure Matcher
+                    </button>
+                    <button id="tab-game-2" onclick="switchGameTab(2)" class="px-4 py-2 font-bold text-sm rounded-t-lg hover:bg-slate-100 text-slate-500">
+                        Game 2: Past Tense Connect
+                    </button>
+                </div>
+
+                <!-- Game 1: Narrative Structure Matcher -->
+                <div id="game-tab-content-1" class="space-y-4">
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-xs md:text-sm text-emerald-950">
+                        <strong>Cara Bermain:</strong> Tarik atau urutkan bagian-bagian teks berikut ke dalam kotak struktur narasi (*Generic Structure*) yang tepat!
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Left: Droppable Slots -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-sm text-slate-600 uppercase tracking-wide">Kotak Struktur:</h3>
+                            
+                            <!-- Slot 1: Orientation -->
+                            <div class="p-4 bg-white rounded-xl border-2 border-dashed border-amber-500 min-h-[90px] flex flex-col justify-center" id="slot-orientation" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Orientation')">
+                                <span class="text-xs font-bubble text-amber-700 mb-1 flex justify-between">ORIENTATION <span>(Target)</span></span>
+                                <div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf pengenalan karakter/tempat di sini...</div>
+                            </div>
+
+                            <!-- Slot 2: Complication -->
+                            <div class="p-4 bg-white rounded-xl border-2 border-dashed border-rose-500 min-h-[90px] flex flex-col justify-center" id="slot-complication" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Complication')">
+                                <span class="text-xs font-bubble text-rose-700 mb-1 flex justify-between">COMPLICATION <span>(Target)</span></span>
+                                <div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf masalah utama di sini...</div>
+                            </div>
+
+                            <!-- Slot 3: Resolution -->
+                            <div class="p-4 bg-white rounded-xl border-2 border-dashed border-emerald-500 min-h-[90px] flex flex-col justify-center" id="slot-resolution" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'Resolution')">
+                                <span class="text-xs font-bubble text-emerald-700 mb-1 flex justify-between">RESOLUTION <span>(Target)</span></span>
+                                <div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf penyelesaian masalah di sini...</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Draggable Blocks -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-sm text-slate-600 uppercase tracking-wide">Paragraf Acak (Tarik ke Kiri):</h3>
+                            
+                            <!-- Block A -->
+                            <div id="drag-a" draggable="true" ondragstart="handleDragStart(event, 'Complication', 'drag-a')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                                <strong>Paragraf A:</strong> "One afternoon, while Barni the Bear was sleeping under a shady tree, a greedy hunter came. The hunter quietly threw a giant, heavy net over Barni. He was trapped!"
+                            </div>
+
+                            <!-- Block B -->
+                            <div id="drag-b" draggable="true" ondragstart="handleDragStart(event, 'Resolution', 'drag-b')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                                <strong>Paragraf B:</strong> "Quickly, Pip bit the tiny ropes of the net with his sharp teeth. Meanwhile, Kiki dropped a sharp stone from the sky to cut the ropes. Barni broke free!"
+                            </div>
+
+                            <!-- Block C -->
+                            <div id="drag-c" draggable="true" ondragstart="handleDragStart(event, 'Orientation', 'drag-c')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                                <strong>Paragraf C:</strong> "Once upon a time, deep in the Emerald Forest, lived three best friends: Barni the Bear, Pip the Squirrel, and Kiki the Kingfisher. They loved sharing fruits."
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Touch Devices Fallback (Click to Place) for Mobile friendliness -->
+                    <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg md:hidden">
+                        <p class="text-xs text-amber-900 font-semibold mb-2"><i class="fa-solid fa-mobile-screen mr-1"></i> Mode Layar Sentuh / Handphone:</p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <button onclick="mobileMatchGame('drag-c', 'Orientation')" class="bg-amber-200 text-amber-950 px-2 py-1 rounded text-xs font-bold">Pasangkan C ➔ Orientation</button>
+                            <button onclick="mobileMatchGame('drag-a', 'Complication')" class="bg-amber-200 text-amber-950 px-2 py-1 rounded text-xs font-bold">Pasangkan A ➔ Complication</button>
+                            <button onclick="mobileMatchGame('drag-b', 'Resolution')" class="bg-amber-200 text-amber-950 px-2 py-1 rounded text-xs font-bold">Pasangkan B ➔ Resolution</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex justify-between items-center">
+                        <button onclick="resetMatchGame()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold text-sm rounded-lg hover:bg-slate-300">Reset Urutan</button>
+                        <button id="btn-check-structure" onclick="checkMatchGame()" class="btn-forest text-white px-6 py-2.5 rounded-lg text-sm font-bold">Periksa Jawaban</button>
+                    </div>
+                </div>
+
+                <!-- Game 2: Past Tense Grammar Game -->
+                <div id="game-tab-content-2" class="hidden space-y-4">
+                    <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 text-xs md:text-sm text-purple-950">
+                        <strong>Cara Bermain:</strong> Pasangkan kata kerja masa sekarang (*Present Verb*) dengan bentuk lampau (*Past Verb 2*) yang tepat agar kalimat menjadi benar!
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <!-- Question Card -->
+                        <div class="space-y-4 bg-white p-5 rounded-xl border-2 border-purple-300">
+                            <h3 class="font-bubble text-emerald-900 text-lg">Grammar Challenge</h3>
+                            <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg text-center font-bold text-slate-700">
+                                Present Verb: <span class="text-2xl text-amber-700 font-bubble" id="present-verb-label">FIND</span>
+                            </div>
+                            <p class="text-xs text-slate-500 italic text-center">"Pip ____ a sharp stone in the forest."</p>
+                        </div>
+
+                        <!-- Options Column -->
+                        <div class="space-y-3">
+                            <p class="font-bold text-sm text-slate-600 uppercase tracking-wide">Pilih Bentuk Past Verb (V2):</p>
+                            <div class="grid grid-cols-1 gap-2.5" id="grammar-options-container">
+                                <!-- Options dynamically rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+                        <p class="text-sm font-bold text-purple-900">Kemajuan: <span id="grammar-progress">1 / 4</span></p>
+                        <div class="text-xs text-amber-700 font-bold" id="grammar-score-indicator">Bagus! Raih poin tambahan</div>
+                    </div>
+                </div>
+
+                <!-- Complete Button -->
+                <div class="pt-6 border-t border-amber-900/15 flex justify-center">
+                    <button onclick="completeGamesMission()" id="btn-complete-games" disabled class="btn-forest px-8 py-3 opacity-50 cursor-not-allowed text-white font-bubble text-lg rounded-xl tracking-wide flex items-center gap-2">
+                        Selesaikan Misi 3 & Buka Kuis <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 6: Final Evaluation Quiz (Mission 4) -->
+        <section id="screen-quiz" class="hidden space-y-6">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-amber-900 pb-4 gap-4">
+                    <div>
+                        <span class="bg-rose-200 text-rose-900 text-xs font-bold px-3 py-1 rounded-full border border-rose-300"><i class="fa-solid fa-trophy mr-1"></i> Adventure Quiz</span>
+                        <h2 class="font-bubble text-2xl md:text-3xl text-amber-900 mt-1">Mission 4: Final Challenge</h2>
+                    </div>
+                    <button onclick="showScreen('screen-dashboard')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Map
+                    </button>
+                </div>
+
+                <!-- Progress & Score Header -->
+                <div class="flex justify-between items-center bg-slate-100 p-3 rounded-xl border border-slate-200">
+                    <span class="text-xs md:text-sm font-bold text-slate-600">Pertanyaan: <span id="quiz-question-number" class="text-amber-800 font-bubble text-base">1</span> / 5</span>
+                    <span class="text-xs md:text-sm font-bold text-emerald-800">Skor Kuis: <span id="quiz-current-points">0</span> pts</span>
+                </div>
+
+                <!-- Question Body Area -->
+                <div class="space-y-6">
+                    <div class="bg-white p-5 rounded-xl border-3 border-amber-800">
+                        <h3 class="font-bold text-slate-800 text-base md:text-lg leading-relaxed" id="quiz-question-text">
+                            What was Barni doing when the hunter captured him?
+                        </h3>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="quiz-options-grid">
+                        <!-- Options generated in JS -->
+                    </div>
+                </div>
+
+                <!-- Bottom feedback alert -->
+                <div id="quiz-feedback-box" class="hidden p-4 rounded-xl text-center font-bold text-sm transition-all duration-300">
+                    Correct! You are doing amazing!
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-end pt-4 border-t border-slate-200">
+                    <button id="btn-next-question" onclick="advanceQuizQuestion()" class="btn-wood text-white px-6 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+                        Pertanyaan Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 7: Final Adventure Summary & Graduation Certificate -->
+        <section id="screen-summary" class="hidden space-y-6">
+            <div class="card-wood rounded-2xl p-6 md:p-8 space-y-6 text-center">
+                <!-- Trophy Badge Animation -->
+                <div class="space-y-2">
+                    <span class="text-7xl animate-bounce inline-block">🏆</span>
+                    <h2 class="font-bubble text-3xl md:text-4xl text-emerald-900">Congratulations!</h2>
+                    <p class="text-slate-600 text-sm md:text-base">Kamu berhasil menyelesaikan seluruh misi pembelajaran di Emerald Forest!</p>
+                </div>
+
+                <!-- Stats Summary Panel -->
+                <div class="grid grid-cols-3 gap-4 bg-amber-50 p-4 rounded-xl border-2 border-amber-200 max-w-lg mx-auto">
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-bold">Skor Akhir</p>
+                        <p class="text-2xl font-bubble text-amber-800" id="summary-score">100</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-bold">Misi Selesai</p>
+                        <p class="text-2xl font-bubble text-emerald-800">4 / 4</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-bold">Companion</p>
+                        <p class="text-lg font-bold text-purple-800" id="summary-companion">Barni</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Print/Save Certificate Section -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl border-4 border-double border-amber-800 max-w-xl mx-auto shadow-xl space-y-4" id="certificate-print-area">
+                    <div class="border-2 border-amber-200 p-4 space-y-4 rounded-lg relative overflow-hidden">
+                        <!-- Corner Decorations -->
+                        <span class="absolute top-0 left-0 text-amber-700 text-lg">🌿</span>
+                        <span class="absolute top-0 right-0 text-amber-700 text-lg">🌿</span>
+                        <span class="absolute bottom-0 left-0 text-amber-700 text-lg">🌿</span>
+                        <span class="absolute bottom-0 right-0 text-amber-700 text-lg">🌿</span>
+
+                        <h3 class="font-bubble text-xl text-amber-800">FOREST ADVENTURE GRADUATION CERTIFICATE</h3>
+                        <p class="text-xs text-slate-500 italic">This is proudly awarded to:</p>
+                        <p class="text-3xl font-bubble text-emerald-950 underline decoration-amber-500 decoration-3 my-2" id="cert-student-name">Adventurer Name</p>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+                            Telah berhasil menuntaskan tantangan belajar interaktif <strong class="text-emerald-900">Narrative Text (Fable)</strong> bertema persahabatan hewan dengan predikat:
+                        </p>
+                        <p class="text-xl font-bubble text-amber-600 tracking-wide uppercase mt-1">🌟 EXCELLENT FOREST EXPLORER 🌟</p>
+                        
+                        <div class="pt-4 flex justify-between items-center text-xs text-slate-500">
+                            <div>
+                                <p class="font-bold text-amber-900">Emerald Forest Council</p>
+                                <p class="italic mt-1">Barni, Pip, & Kiki</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-amber-900">Date Completed</p>
+                                <p id="cert-date" class="italic mt-1">Today</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control actions -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+                    <button onclick="printCertificate()" class="btn-wood text-white font-bold px-6 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak Sertifikat
+                    </button>
+                    <button onclick="restartAdventure()" class="btn-forest text-white font-bold px-6 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Mulai Ulang Petualangan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Cute Interactive Footer for Class 7 SMP -->
+    <footer class="bg-emerald-900 text-emerald-200 py-4 px-4 text-center border-t border-emerald-800 text-xs mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>&copy; 2026 Interactive Learning - Narrative Fable Animals. Developed for Class 7 SMP.</p>
+            <div class="flex gap-4">
+                <span class="hover:text-amber-300 transition duration-150"><i class="fa-solid fa-tree text-amber-400"></i> Emerald Forest</span>
+                <span class="hover:text-amber-300 transition duration-150"><i class="fa-solid fa-graduation-cap text-amber-400"></i> Kelas 7 SMP</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Audio Synth Control / Notification Script -->
+    <script>
+        // Global Game States
+        const state = {
+            studentName: "",
+            companion: "Barni the Bear",
+            score: 0,
+            theoryUnlocked: true,
+            storyUnlocked: false,
+            gamesUnlocked: false,
+            quizUnlocked: false,
+            completedSteps: {
+                theory: false,
+                story: false,
+                games: false,
+                quiz: false
+            },
+            currentScreen: "screen-welcome"
+        };
+
+        // Synthesizer setup for cool, non-intrusive UI sounds using Tone.js
+        let synth;
+        try {
+            synth = new Tone.Synth().toDestination();
+        } catch (e) {
+            console.warn("Audio Context could not be loaded immediately.");
+        }
+
+        function playSound(type) {
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'success') {
+                    // Double high pitch beep
+                    synth.triggerAttackRelease("E5", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 100);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "8n");
+                } else if (type === 'incorrect') {
+                    synth.triggerAttackRelease("Ab3", "4n");
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("G4", "16n");
+                } else if (type === 'complete') {
+                    // Ascending major chord
+                    synth.triggerAttackRelease("C4", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("E4", "8n"), 100);
+                    setTimeout(() => synth.triggerAttackRelease("G4", "8n"), 200);
+                    setTimeout(() => synth.triggerAttackRelease("C5", "4n"), 300);
+                }
+            } catch (e) {
+                console.log("Audio play blocked or unsupported: ", e);
+            }
+        }
+
+
+        // Vocabulary Database
+        const vocabDB = {
+            "best friends": { translation: "Sahabat dekat", type: "Noun Phrase", explanation: "Dua atau lebih makhluk hidup yang saling menyayangi dan menolong." },
+            "shady tree": { translation: "Pohon yang rindang", type: "Noun Phrase", explanation: "Pohon lebat yang memberikan keteduhan dari terik matahari." },
+            "greedy hunter": { translation: "Pemburu serakah", type: "Noun Phrase", explanation: "Orang jahat yang menangkap hewan liar demi kepuasan sendiri." },
+            "trapped": { translation: "Terperangkap / Terjebak", type: "Verb 2 (Past Tense)", explanation: "Kondisi terkurung atau tidak dapat melepaskan diri." },
+            "terrible danger": { translation: "Bahaya yang mengerikan", type: "Noun Phrase", explanation: "Keadaan darurat berbahaya yang mengancam nyawa." },
+            "chewed": { translation: "Menggigit / Mengunyah", type: "Verb 2 (Past Tense)", explanation: "Memotong sesuatu dengan gigi secara berulang-ulang." },
+            "dropped": { translation: "Menjatuhkan", type: "Verb 2 (Past Tense)", explanation: "Melepaskan benda dari ketinggian sehingga jatuh ke bawah." },
+            "rescued": { translation: "Menyelamatkan", type: "Verb 2 (Past Tense)", explanation: "Membebaskan atau menolong seseorang dari bahaya." },
+            "stronger together": { translation: "Lebih kuat bersama-sama", type: "Phrase", explanation: "Gotong royong atau persatuan membuat segalanya lebih mudah." },
+            "sacred tree": { translation: "Pohon suci / Istimewa", type: "Noun Phrase", explanation: "Tempat berkumpul yang penting dan disukai para hewan di hutan." }
+        };
+
+        // Narrative Story Content divided by generic structures
+        const storyPages = [
+            {
+                part: "Orientation",
+                text: "Once upon a time, deep in the Emerald Forest, lived three <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='best friends'>best friends</span>: Barni the Bear, Pip the Squirrel, and Kiki the Kingfisher. They loved to share delicious fruits near a <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='shady tree'>shady tree</span> every morning.",
+                illustration: "https://placehold.co/600x300/065f46/fef08a?text=Part+1:+Orientation",
+                charCaption: "Barni, Pip, and Kiki",
+                descCaption: "Introducing the lovely characters living peacefully in the forest."
+            },
+            {
+                part: "Complication",
+                text: "One sunny afternoon, while Barni the Bear was sleeping under the tree, a <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='greedy hunter'>greedy hunter</span> came with a giant net. Suddenly, the hunter threw the net and Barni got <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='trapped'>trapped</span>! 'Help!' cried Barni in <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='terrible danger'>terrible danger</span>.",
+                illustration: "https://placehold.co/600x300/7f1d1d/fef08a?text=Part+2:+Complication",
+                charCaption: "Barni trapped in a Net!",
+                descCaption: "The hunter sets a trap while Barni is sleeping. Friendship is tested."
+            },
+            {
+                part: "Resolution",
+                text: "Pip the Squirrel ran as fast as lightning. He <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='chewed'>chewed</span> the tiny ropes of the net with his small but sharp teeth. Meanwhile, Kiki flew high and <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='dropped'>dropped</span> sharp stones from the sky to tear the net. Together, they successfully <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='rescued'>rescued</span> Barni!",
+                illustration: "https://placehold.co/600x300/1e3a8a?text=Part+3:+Resolution",
+                charCaption: "Pip and Kiki saving Barni",
+                descCaption: "The small friends use their special skills to free the giant bear."
+            },
+            {
+                part: "Coda / Moral Value",
+                text: "The three friends hugged each other and celebrated their victory. They learned that no matter how small you are, true friends always work together to face difficulties. From that day on, they knew they were <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='stronger together'>stronger together</span> near their favorite <span class='vocab-word border-b-2 border-emerald-600 text-emerald-800 font-bold bg-emerald-50 hover:bg-emerald-100 px-1 rounded cursor-pointer transition' data-word='sacred tree'>sacred tree</span>.",
+                illustration: "https://placehold.co/600x300/14532d/fef08a?text=Part+4:+Moral+Value",
+                charCaption: "Happy Ending",
+                descCaption: "No matter how small we are, true friendship can overcome any danger."
+            }
+        ];
+
+        let currentStoryPage = 0;
+
+
+        // Navigation Functions
+        function showScreen(screenId) {
+            playSound('click');
+            
+            // Hide all screens
+            const screens = ['screen-welcome', 'screen-dashboard', 'screen-theory', 'screen-story', 'screen-games', 'screen-quiz', 'screen-summary'];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            // Show current screen
+            document.getElementById(screenId).classList.remove('hidden');
+            state.currentScreen = screenId;
+
+            // Handle badge updates
+            if (screenId !== 'screen-welcome') {
+                document.getElementById('student-badge').classList.remove('hidden');
+            } else {
+                document.getElementById('student-badge').classList.add('hidden');
+            }
+
+            // Update Progress indicator on header
+            const progressIndicator = document.getElementById('progress-indicator');
+            if (screenId === 'screen-dashboard') progressIndicator.innerText = "Stage: Map Dashboard";
+            else if (screenId === 'screen-theory') progressIndicator.innerText = "Stage: Mission 1 (Theory)";
+            else if (screenId === 'screen-story') {
+                progressIndicator.innerText = "Stage: Mission 2 (Story)";
+                renderStoryPage();
+            }
+            else if (screenId === 'screen-games') {
+                progressIndicator.innerText = "Stage: Mission 3 (Games)";
+                initStructureGame();
+            }
+            else if (screenId === 'screen-quiz') {
+                progressIndicator.innerText = "Stage: Mission 4 (Quiz)";
+                startQuiz();
+            }
+            else if (screenId === 'screen-summary') progressIndicator.innerText = "Stage: Graduation!";
+        }
+
+        // Action: Start Adventure
+        function startAdventure() {
+            const inputName = document.getElementById('student-name').value.trim();
+            if (!inputName) {
+                alert("Silakan masukkan namamu terlebih dahulu untuk memulai petualangan!");
+                return;
+            }
+            state.studentName = inputName;
+            document.getElementById('display-student-name').innerText = state.studentName;
+            document.getElementById('cert-student-name').innerText = state.studentName;
+            playSound('success');
+            showScreen('screen-dashboard');
+        }
+
+        // Action: Select Companion Animal
+        function selectCompanion(companionName) {
+            playSound('click');
+            state.companion = companionName;
+            document.getElementById('summary-companion').innerText = companionName.split(' ')[0]; // short name
+
+            // Reset border selection
+            document.querySelectorAll('.companion-btn').forEach(btn => {
+                btn.classList.remove('border-amber-800', 'bg-amber-200');
+                btn.classList.add('border-transparent', 'bg-amber-100');
+            });
+
+            // Add border to selected
+            if (companionName === "Barni the Bear") {
+                document.getElementById('btn-comp-bear').classList.add('border-amber-800', 'bg-amber-200');
+            } else if (companionName === "Pip the Squirrel") {
+                document.getElementById('btn-comp-squirrel').classList.add('border-amber-800', 'bg-amber-200');
+            } else if (companionName === "Kiki the Kingfisher") {
+                document.getElementById('btn-comp-bird').classList.add('border-amber-800', 'bg-amber-200');
+            }
+        }
+
+
+        // Mission 1: Complete Theory
+        function checkQuickQuiz(verb, isCorrect) {
+            const feedback = document.getElementById('quick-quiz-feedback');
+            feedback.classList.remove('hidden');
+            if (isCorrect) {
+                playSound('correct');
+                feedback.innerHTML = `<span class="text-emerald-700">🎉 Benar! '${verb}' adalah kata kerja bentuk lampau (Past Tense / Verb 2).</span>`;
+                addPoints(10);
+            } else {
+                playSound('incorrect');
+                feedback.innerHTML = `<span class="text-rose-600">❌ Coba lagi! '${verb}' bukan kata kerja bentuk lampau (Past Tense).</span>`;
+            }
+        }
+
+        function completeTheory() {
+            state.completedSteps.theory = true;
+            state.storyUnlocked = true;
+            playSound('complete');
+            addPoints(50);
+
+            // Update Dashboard UI
+            document.getElementById('badge-step-theory').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> Completed`;
+            document.getElementById('card-step-story').classList.remove('opacity-60');
+            document.getElementById('badge-step-story').innerHTML = `<i class="fa-regular fa-circle text-amber-500"></i> Playable`;
+            document.getElementById('btn-play-story').removeAttribute('disabled');
+            document.getElementById('btn-play-story').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            showScreen('screen-dashboard');
+        }
+
+        // Mission 2: Interactive Story Logic
+        function renderStoryPage() {
+            const container = document.getElementById('story-text-container');
+            const data = storyPages[currentStoryPage];
+
+            // Render text
+            container.innerHTML = data.text;
+
+            // Render media
+            document.getElementById('scene-illustration').src = data.illustration;
+            document.getElementById('scene-caption-char').innerText = data.charCaption;
+            document.getElementById('scene-caption-desc').innerText = data.descCaption;
+
+            // Update pagination labels
+            document.getElementById('current-page-num').innerText = currentStoryPage + 1;
+            document.getElementById('story-step-badge').innerText = `Part ${currentStoryPage + 1}: ${data.part}`;
+
+            // Handle Vocab words click binding
+            document.querySelectorAll('.vocab-word').forEach(element => {
+                element.addEventListener('click', (e) => {
+                    const word = e.target.getAttribute('data-word');
+                    showVocabInfo(word);
+                });
+            });
+
+            // Handle button visibility
+            document.getElementById('btn-story-prev').disabled = currentStoryPage === 0;
+            if (currentStoryPage === 0) {
+                document.getElementById('btn-story-prev').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                document.getElementById('btn-story-prev').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Change Next Button style on last page
+            const nextBtn = document.getElementById('btn-story-next');
+            if (currentStoryPage === storyPages.length - 1) {
+                nextBtn.innerHTML = `Selesaikan Membaca! <i class="fa-solid fa-check-double"></i>`;
+                nextBtn.classList.remove('btn-wood');
+                nextBtn.classList.add('bg-emerald-600', 'border-2', 'border-emerald-900', 'hover:bg-emerald-700');
+            } else {
+                nextBtn.innerHTML = `Halaman Berikutnya <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.classList.add('btn-wood');
+                nextBtn.classList.remove('bg-emerald-600', 'border-2', 'border-emerald-900', 'hover:bg-emerald-700');
+            }
+        }
+
+        function changeStoryPage(direction) {
+            playSound('click');
+            if (direction === 1) {
+                if (currentStoryPage < storyPages.length - 1) {
+                    currentStoryPage++;
+                    renderStoryPage();
+                } else {
+                    // Complete Story Mission
+                    completeStoryMission();
+                }
+            } else if (direction === -1 && currentStoryPage > 0) {
+                currentStoryPage--;
+                renderStoryPage();
+            }
+        }
+
+        function showVocabInfo(word) {
+            playSound('click');
+            const vocab = vocabDB[word];
+            const display = document.getElementById('vocab-display');
+            if (vocab) {
+                display.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bubble text-lg text-emerald-950">${word}</h4>
+                            <span class="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-bold">${vocab.type}</span>
+                        </div>
+                        <div class="h-[1px] bg-amber-300"></div>
+                        <p class="text-sm font-semibold text-rose-800"><i class="fa-solid fa-language"></i> Arti: ${vocab.translation}</p>
+                        <p class="text-xs text-slate-600 italic leading-relaxed">${vocab.explanation}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function completeStoryMission() {
+            state.completedSteps.story = true;
+            state.gamesUnlocked = true;
+            playSound('complete');
+            addPoints(50);
+
+            // Update Dashboard UI
+            document.getElementById('badge-step-story').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> Completed`;
+            document.getElementById('card-step-games').classList.remove('opacity-60');
+            document.getElementById('badge-step-games').innerHTML = `<i class="fa-regular fa-circle text-amber-500"></i> Playable`;
+            document.getElementById('btn-play-games').removeAttribute('disabled');
+            document.getElementById('btn-play-games').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            showScreen('screen-dashboard');
+        }
+
+
+        // Mission 3: Forest Challenge Games Logic
+        let gameTab = 1;
+        let matchAnswers = {
+            'Orientation': null,
+            'Complication': null,
+            'Resolution': null
+        };
+
+        function switchGameTab(tabNum) {
+            playSound('click');
+            gameTab = tabNum;
+            document.getElementById('tab-game-1').classList.toggle('bg-amber-100', tabNum === 1);
+            document.getElementById('tab-game-1').classList.toggle('border-t-2', tabNum === 1);
+            document.getElementById('tab-game-1').classList.toggle('border-amber-700', tabNum === 1);
+            document.getElementById('tab-game-1').classList.toggle('text-amber-900', tabNum === 1);
+            document.getElementById('tab-game-1').classList.toggle('text-slate-500', tabNum !== 1);
+
+            document.getElementById('tab-game-2').classList.toggle('bg-amber-100', tabNum === 2);
+            document.getElementById('tab-game-2').classList.toggle('border-t-2', tabNum === 2);
+            document.getElementById('tab-game-2').classList.toggle('border-amber-700', tabNum === 2);
+            document.getElementById('tab-game-2').classList.toggle('text-amber-900', tabNum === 2);
+            document.getElementById('tab-game-2').classList.toggle('text-slate-500', tabNum !== 2);
+
+            document.getElementById('game-tab-content-1').classList.toggle('hidden', tabNum !== 1);
+            document.getElementById('game-tab-content-2').classList.toggle('hidden', tabNum !== 2);
+
+            if (tabNum === 2) {
+                initGrammarGame();
+            }
+        }
+
+        // Game 1: Match Generic Structure
+        let draggedItemId = null;
+        let draggedTargetStructure = null;
+
+        function initStructureGame() {
+            resetMatchGame();
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function handleDragStart(ev, targetStructure, elementId) {
+            draggedItemId = elementId;
+            draggedTargetStructure = targetStructure;
+            ev.dataTransfer.setData("text", elementId);
+        }
+
+        function handleDrop(ev, slotStructure) {
+            ev.preventDefault();
+            const elementId = ev.dataTransfer.getData("text");
+            placeStructureItem(elementId, slotStructure);
+        }
+
+        function placeStructureItem(elementId, slotStructure) {
+            playSound('click');
+            const element = document.getElementById(elementId);
+            const slot = document.getElementById(`slot-${slotStructure.toLowerCase()}`);
+            
+            // Clear current text inside the target slot except header
+            const slotHeader = slot.querySelector('span');
+            slot.innerHTML = '';
+            slot.appendChild(slotHeader);
+            slot.appendChild(element);
+
+            // Record choice
+            matchAnswers[slotStructure] = elementId;
+        }
+
+        function mobileMatchGame(elementId, slotStructure) {
+            placeStructureItem(elementId, slotStructure);
+        }
+
+        function resetMatchGame() {
+            playSound('click');
+            matchAnswers = { 'Orientation': null, 'Complication': null, 'Resolution': null };
+
+            // Re-render blocks inside the original parent
+            const originalContainer = document.querySelector('#game-tab-content-1 .grid > div:last-of-type');
+            originalContainer.innerHTML = `
+                <h3 class="font-bold text-sm text-slate-600 uppercase tracking-wide">Paragraf Acak (Tarik ke Kiri):</h3>
+                <div id="drag-a" draggable="true" ondragstart="handleDragStart(event, 'Complication', 'drag-a')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                    <strong>Paragraf A:</strong> "One afternoon, while Barni the Bear was sleeping under a shady tree, a greedy hunter came. The hunter quietly threw a giant, heavy net over Barni. He was trapped!"
+                </div>
+                <div id="drag-b" draggable="true" ondragstart="handleDragStart(event, 'Resolution', 'drag-b')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                    <strong>Paragraf B:</strong> "Quickly, Pip bit the tiny ropes of the net with his sharp teeth. Meanwhile, Kiki dropped a sharp stone from the sky to cut the ropes. Barni broke free!"
+                </div>
+                <div id="drag-c" draggable="true" ondragstart="handleDragStart(event, 'Orientation', 'drag-c')" class="p-3 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing rounded-xl border-2 border-amber-800 shadow-sm text-xs leading-relaxed text-slate-700">
+                    <strong>Paragraf C:</strong> "Once upon a time, deep in the Emerald Forest, lived three best friends: Barni the Bear, Pip the Squirrel, and Kiki the Kingfisher. They loved sharing fruits."
+                </div>
+            `;
+
+            // Reset slots
+            document.getElementById('slot-orientation').innerHTML = `<span class="text-xs font-bubble text-amber-700 mb-1 flex justify-between">ORIENTATION <span>(Target)</span></span><div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf pengenalan karakter/tempat di sini...</div>`;
+            document.getElementById('slot-complication').innerHTML = `<span class="text-xs font-bubble text-rose-700 mb-1 flex justify-between">COMPLICATION <span>(Target)</span></span><div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf masalah utama di sini...</div>`;
+            document.getElementById('slot-resolution').innerHTML = `<span class="text-xs font-bubble text-emerald-700 mb-1 flex justify-between">RESOLUTION <span>(Target)</span></span><div class="drop-zone-inner text-slate-400 text-xs italic text-center">Letakkan paragraf penyelesaian masalah di sini...</div>`;
+        }
+
+        let isMatchGameComplete = false;
+        function checkMatchGame() {
+            // Correct match:
+            // Orientation -> drag-c
+            // Complication -> drag-a
+            // Resolution -> drag-b
+            if (matchAnswers['Orientation'] === 'drag-c' && matchAnswers['Complication'] === 'drag-a' && matchAnswers['Resolution'] === 'drag-b') {
+                playSound('success');
+                isMatchGameComplete = true;
+                alert("Luar Biasa! Semua struktur teks fabel berada pada urutan paragraf yang sangat benar! (+100 Points)");
+                addPoints(100);
+                evaluateMission3Unlock();
+            } else {
+                playSound('incorrect');
+                alert("Aduh, susunannya masih belum tepat. Silakan ingat-ingat kembali: \n1. Orientation: Perkenalan tokoh\n2. Complication: Masalah muncul\n3. Resolution: Masalah selesai");
+            }
+        }
+
+
+        // Game 2: Grammar Connection
+        const grammarQuestions = [
+            { present: "LIVE", past: "LIVED", sentence: "Once upon a time, three animals ____ in the forest.", options: ["LIVE", "LIVES", "LIVED", "LIVING"] },
+            { present: "FIND", past: "FOUND", sentence: "Pip ____ a beautiful fruits tree near their house.", options: ["FIND", "FOUND", "FINDS", "FINDED"] },
+            { present: "HELP", past: "HELPED", sentence: "Together, the small animals ____ the strong bear.", options: ["HELPING", "HELPED", "HELPS", "HELP"] },
+            { present: "FLY", past: "FLEW", sentence: "Kiki the kingfisher ____ high in the sky to scout danger.", options: ["FLY", "FLEW", "FLIED", "FLOWN"] }
+        ];
+
+        let currentGrammarIndex = 0;
+        let isGrammarGameComplete = false;
+
+        function initGrammarGame() {
+            currentGrammarIndex = 0;
+            renderGrammarQuestion();
+        }
+
+        function renderGrammarQuestion() {
+            if (currentGrammarIndex >= grammarQuestions.length) {
+                playSound('success');
+                isGrammarGameComplete = true;
+                document.getElementById('grammar-score-indicator').innerText = "Tantangan Grammar Selesai! Kamu Hebat.";
+                evaluateMission3Unlock();
+                return;
+            }
+
+            const currentQ = grammarQuestions[currentGrammarIndex];
+            document.getElementById('present-verb-label').innerText = currentQ.present;
+            document.getElementById('grammar-progress').innerText = `${currentGrammarIndex + 1} / ${grammarQuestions.length}`;
+
+            const container = document.getElementById('grammar-options-container');
+            container.innerHTML = '';
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition flex justify-between items-center";
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle text-slate-300"></i>`;
+                btn.onclick = () => submitGrammarAnswer(opt, currentQ.past);
+                container.appendChild(btn);
+            });
+        }
+
+        function submitGrammarAnswer(selected, correct) {
+            if (selected === correct) {
+                playSound('correct');
+                addPoints(25);
+                currentGrammarIndex++;
+                renderGrammarQuestion();
+            } else {
+                playSound('incorrect');
+                alert("Oops! Jawabanmu kurang tepat untuk past verb. Ingat, regular verb biasanya diakhiri -ed, sedangkan irregular verb berubah bentuk khusus.");
+            }
+        }
+
+        function evaluateMission3Unlock() {
+            if (isMatchGameComplete && isGrammarGameComplete) {
+                const completeBtn = document.getElementById('btn-complete-games');
+                completeBtn.removeAttribute('disabled');
+                completeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                completeBtn.innerHTML = `Selesaikan Misi 3 & Buka Kuis <i class="fa-solid fa-circle-check text-yellow-300"></i>`;
+            }
+        }
+
+        function completeGamesMission() {
+            state.completedSteps.games = true;
+            state.quizUnlocked = true;
+            playSound('complete');
+            addPoints(50);
+
+            // Update Dashboard UI
+            document.getElementById('badge-step-games').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> Completed`;
+            document.getElementById('card-step-quiz').classList.remove('opacity-60');
+            document.getElementById('badge-step-quiz').innerHTML = `<i class="fa-regular fa-circle text-amber-500"></i> Playable`;
+            document.getElementById('btn-play-quiz').removeAttribute('disabled');
+            document.getElementById('btn-play-quiz').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            showScreen('screen-dashboard');
+        }
+
+
+        // Mission 4: Final Evaluation Quiz Data
+        const quizQuestions = [
+            {
+                q: "What is the main purpose of Narrative Text (Fable)?",
+                options: [
+                    "To report a real past scientific event",
+                    "To explain how to make something with animal products",
+                    "To entertain or amuse the reader with an imaginative story",
+                    "To describe a specific wild animal in the forest"
+                ],
+                correct: 2,
+                points: 20
+            },
+            {
+                q: "Who was trapped by a greedy hunter in the story?",
+                options: [
+                    "Pip the Squirrel",
+                    "Barni the Bear",
+                    "Kiki the Kingfisher",
+                    "The Wise Lion"
+                ],
+                correct: 1,
+                points: 20
+            },
+            {
+                q: "What part of the story introduces the characters, the place, and time?",
+                options: [
+                    "Orientation",
+                    "Complication",
+                    "Resolution",
+                    "Coda"
+                ],
+                correct: 0,
+                points: 20
+            },
+            {
+                q: "What did Pip do to save Barni from the heavy net?",
+                options: [
+                    "He threw stones from the sky",
+                    "He slept under the shady tree",
+                    "He chewed the tiny ropes of the net with his teeth",
+                    "He called the giant tiger to fight the hunter"
+                ],
+                correct: 2,
+                points: 20
+            },
+            {
+                q: "What is the moral lesson (coda) of the story?",
+                options: [
+                    "Do not sleep under the tree during the day",
+                    "True friends work together to help in difficult times",
+                    "Stronger animals must always defeat the weaker ones",
+                    "Only large animals can survive inside a deep forest"
+                ],
+                correct: 1,
+                points: 20
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let hasSelectedOption = false;
+
+        function startQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-current-points').innerText = quizScore;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            hasSelectedOption = false;
+            const currentQ = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-question-number').innerText = currentQuizIndex + 1;
+            document.getElementById('quiz-question-text').innerText = currentQ.q;
+
+            const grid = document.getElementById('quiz-options-grid');
+            grid.innerHTML = '';
+
+            const feedback = document.getElementById('quiz-feedback-box');
+            feedback.classList.add('hidden');
+
+            currentQ.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = "quiz-opt-btn p-4 text-left bg-white hover:bg-amber-50 rounded-xl border-2 border-slate-200 transition text-sm font-semibold text-slate-700 flex justify-between items-center";
+                button.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle text-slate-300"></i>`;
+                button.onclick = () => selectQuizOption(idx, button);
+                grid.appendChild(button);
+            });
+
+            // Hide next button until selection
+            document.getElementById('btn-next-question').classList.add('hidden');
+        }
+
+        function selectQuizOption(selectedIdx, buttonElement) {
+            if (hasSelectedOption) return; // Prevent multiple selection clicks
+            hasSelectedOption = true;
+
+            const currentQ = quizQuestions[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback-box');
+            feedback.classList.remove('hidden');
+
+            // Find all buttons
+            const allButtons = document.querySelectorAll('.quiz-opt-btn');
+
+            if (selectedIdx === currentQ.correct) {
+                playSound('success');
+                buttonElement.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-500";
+                
+                feedback.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+                feedback.innerHTML = "🎉 Luar Biasa! Jawabanmu Tepat Sekali!";
+                quizScore += currentQ.points;
+                addPoints(currentQ.points);
+                document.getElementById('quiz-current-points').innerText = quizScore;
+            } else {
+                playSound('incorrect');
+                buttonElement.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-500";
+
+                // Show correct one in green background
+                allButtons[currentQ.correct].classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                allButtons[currentQ.correct].querySelector('i').className = "fa-solid fa-circle-check text-emerald-500";
+
+                feedback.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300";
+                feedback.innerHTML = `❌ Kurang Tepat. Jawaban yang benar adalah: ${currentQ.options[currentQ.correct]}`;
+            }
+
+            // Show next button
+            document.getElementById('btn-next-question').classList.remove('hidden');
+            if (currentQuizIndex === quizQuestions.length - 1) {
+                document.getElementById('btn-next-question').innerHTML = `Lihat Sertifikat Kelulusan <i class="fa-solid fa-graduation-cap"></i>`;
+            } else {
+                document.getElementById('btn-next-question').innerHTML = `Pertanyaan Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+            }
+        }
+
+        function advanceQuizQuestion() {
+            playSound('click');
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                // Complete Adventure Game!
+                finishAllAdventures();
+            }
+        }
+
+        function finishAllAdventures() {
+            state.completedSteps.quiz = true;
+            document.getElementById('badge-step-quiz').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> Completed`;
+            
+            // Render graduation screen
+            document.getElementById('summary-score').innerText = state.score;
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            playSound('complete');
+            showScreen('screen-summary');
+        }
+
+
+        // Global Score Manager
+        function addPoints(pts) {
+            state.score += pts;
+            document.getElementById('display-score').innerText = state.score;
+        }
+
+        // Print/Save PDF
+        function printCertificate() {
+            playSound('click');
+            window.print();
+        }
+
+        // Restart Loop
+        function restartAdventure() {
+            playSound('click');
+            state.score = 0;
+            state.completedSteps = { theory: false, story: false, games: false, quiz: false };
+            state.storyUnlocked = false;
+            state.gamesUnlocked = false;
+            state.quizUnlocked = false;
+            currentStoryPage = 0;
+            isMatchGameComplete = false;
+            isGrammarGameComplete = false;
+
+            // Reset locked layout
+            document.getElementById('badge-step-theory').innerHTML = `<span class="text-red-500 font-bold text-xs"><i class="fa-regular fa-circle"></i> Locked</span>`;
+            document.getElementById('badge-step-story').innerHTML = `<span class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>`;
+            document.getElementById('badge-step-games').innerHTML = `<span class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>`;
+            document.getElementById('badge-step-quiz').innerHTML = `<span class="text-slate-500 font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i> Locked</span>`;
+
+            // Reset button active states
+            document.getElementById('card-step-story').classList.add('opacity-60');
+            document.getElementById('btn-play-story').setAttribute('disabled', 'true');
+            document.getElementById('btn-play-story').classList.add('opacity-50', 'cursor-not-allowed');
+
+            document.getElementById('card-step-games').classList.add('opacity-60');
+            document.getElementById('btn-play-games').setAttribute('disabled', 'true');
+            document.getElementById('btn-play-games').classList.add('opacity-50', 'cursor-not-allowed');
+
+            document.getElementById('card-step-quiz').classList.add('opacity-60');
+            document.getElementById('btn-play-quiz').setAttribute('disabled', 'true');
+            document.getElementById('btn-play-quiz').classList.add('opacity-50', 'cursor-not-allowed');
+
+            document.getElementById('display-score').innerText = 0;
+
+            showScreen('screen-welcome');
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            // Setup default companion highlighting
+            selectCompanion('Barni the Bear');
+        };
+    </script>
+</body>
+</html>
